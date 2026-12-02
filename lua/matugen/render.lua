@@ -244,20 +244,11 @@ return function(M)
 			return v
 		end
 		local len = #v
-		if len == 4 then
+		if len == 9 then
+			return v:sub(1, 7)
+		elseif len == 4 or len == 5 then
 			local r, g, b = v:sub(2, 2), v:sub(3, 3), v:sub(4, 4)
 			return "#" .. r .. r .. g .. g .. b .. b
-		elseif len == 5 then
-			local r, g, b, a = v:sub(2, 2), v:sub(3, 3), v:sub(4, 4), v:sub(5, 5)
-			if M.opts and not M.opts.strip_alpha then
-				return "#" .. r .. r .. g .. g .. b .. b .. a .. a
-			end
-			return "#" .. r .. r .. g .. g .. b .. b
-		elseif len == 9 then
-			if M.opts and not M.opts.strip_alpha then
-				return v
-			end
-			return v:sub(1, 7)
 		end
 		return v
 	end
