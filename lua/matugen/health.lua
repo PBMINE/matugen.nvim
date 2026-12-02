@@ -157,6 +157,12 @@ function M.check()
 
 	health.info(string.format("Loaded Palette: %s", path))
 	health.info(string.format("Status: %s", status))
+	health.info(
+		string.format(
+			"Transparent background: %s",
+			(opts and opts.transparent) and "enabled" or "disabled"
+		)
+	)
 	local templates_dir = require("matugen.templates_dir")
 	local active = templates_dir.get_active()
 	-- `set_templates_dir` points the custom dir at a path without
