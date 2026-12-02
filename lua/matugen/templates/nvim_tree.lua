@@ -1,6 +1,11 @@
-return function(c, hl)
-	hl("NvimTreeNormal", { fg = c.on_surface, bg = c.surface_low })
-	hl("NvimTreeNormalNC", { fg = c.on_surface_variant, bg = c.surface_low })
+return function(c, hl, opts)
+	local bg = c.surface_low
+	if opts and opts.transparent then
+		bg = nil
+	end
+
+	hl("NvimTreeNormal", { fg = c.on_surface, bg = bg })
+	hl("NvimTreeNormalNC", { fg = c.on_surface_variant, bg = bg })
 	hl("NvimTreeRootFolder", { fg = c.primary, bold = true })
 	hl("NvimTreeFolderName", { fg = c.on_surface })
 	hl("NvimTreeFolderIcon", { fg = c.primary })

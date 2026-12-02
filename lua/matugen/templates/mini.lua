@@ -1,4 +1,9 @@
-return function(c, hl)
+return function(c, hl, opts)
+	local sidebar_bg = c.surface_low
+	if opts and opts.transparent then
+		sidebar_bg = nil
+	end
+
 	-- mini.files
 	hl("MiniFilesBorder", { fg = c.outline_variant, bg = c.surface_low })
 	hl("MiniFilesBorderModified", { fg = c.secondary, bg = c.surface_low })
@@ -17,7 +22,7 @@ return function(c, hl)
 	hl("MiniJump", { fg = c.on_primary, bg = c.primary, bold = true })
 
 	-- mini.map
-	hl("MiniMapNormal", { fg = c.on_surface_variant, bg = c.surface_low })
+	hl("MiniMapNormal", { fg = c.on_surface_variant, bg = sidebar_bg })
 	hl("MiniMapSymbolCount", { fg = c.secondary_fixed_dim })
 	hl("MiniMapSymbolLine", { fg = c.primary })
 	hl("MiniMapSymbolView", { fg = c.tertiary })

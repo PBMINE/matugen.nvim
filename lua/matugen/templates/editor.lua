@@ -1,5 +1,12 @@
-return function(c, hl)
-	hl("Normal", { fg = c.on_surface, bg = c.surface })
+return function(c, hl, opts)
+	local bg = c.surface
+	local low_bg = c.surface_low
+	if opts and opts.transparent then
+		bg = nil
+		low_bg = nil
+	end
+
+	hl("Normal", { fg = c.on_surface, bg = bg })
 	-- *NC rule: fg = on_surface_variant; use surface_low bg for UI/anchored, nil for window content.
 	hl("NormalNC", { fg = c.on_surface_variant, bg = nil })
 	hl("NormalFloat", { fg = c.on_surface, bg = c.surface_container })
@@ -39,9 +46,9 @@ return function(c, hl)
 	hl("WinBarNC", { fg = c.on_surface_variant, bg = nil })
 	hl("WinSeparator", { fg = c.outline_variant, bg = nil })
 
-	hl("TabLine", { fg = c.outline, bg = c.surface_low })
+	hl("TabLine", { fg = c.outline, bg = low_bg })
 	hl("TabLineSel", { fg = c.primary, bg = c.surface_high, bold = true })
-	hl("TabLineFill", { bg = c.surface_low })
+	hl("TabLineFill", { bg = low_bg })
 
 	hl("Pmenu", { fg = c.on_surface, bg = c.surface_container })
 	hl("PmenuSel", { fg = c.on_primary_container, bg = c.primary_container })

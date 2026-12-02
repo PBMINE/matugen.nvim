@@ -1,6 +1,11 @@
-return function(c, hl)
-	hl("AerialNormal", { fg = c.on_surface, bg = c.surface_low })
-	hl("AerialNormalNC", { fg = c.on_surface_variant, bg = c.surface_low })
+return function(c, hl, opts)
+	local bg = c.surface_low
+	if opts and opts.transparent then
+		bg = nil
+	end
+
+	hl("AerialNormal", { fg = c.on_surface, bg = bg })
+	hl("AerialNormalNC", { fg = c.on_surface_variant, bg = bg })
 	hl("AerialLine", { fg = c.on_primary_container, bg = c.primary_container, bold = true })
 	hl("AerialGuide", { fg = c.outline_variant })
 
