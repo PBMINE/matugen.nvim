@@ -143,12 +143,13 @@ function M.load(on_done, force_sync)
 	end)
 end
 
---- @param opts? {palette_path?: string, load_theme?: boolean, custom_templates?: string}
+--- @param opts? {palette_path?: string, load_theme?: boolean, custom_templates?: string, strip_alpha?: boolean}
 function M.setup(opts)
 	M.opts = vim.tbl_deep_extend("force", {
 		palette_path = "",
 		load_theme = true,
 		custom_templates = "",
+		strip_alpha = true,
 	}, opts or {})
 	vim.opt.guicursor =
 		"n-v-c:block-Cursor,i-ci-ve:ver25-iCursor,r-cr:hor20-rCursor,o:hor50-oCursor,sm:block-smCursor,t:block-TermCursor,a:blinkwait175-blinkoff150-blinkon175"
