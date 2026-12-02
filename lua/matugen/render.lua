@@ -349,10 +349,14 @@ return function(M)
 		-- every template is guarded and the failures are collected: the pass is
 		-- then redone from the fallback colors, which is the same guarantee a
 		-- custom template that failed to load already gets.
+		local template_opts = {
+			transparent = M.opts and M.opts.transparent == true or false,
+		}
+
 		local function apply_all()
 			local broken = {}
 			for _, t in ipairs(templates) do
-				local ok, err = pcall(t.fn, c, hl)
+				local ok, err = pcall(t.fn, c, hl, template_opts)
 				if not ok then
 					table.insert(broken, t)
 					notify(
