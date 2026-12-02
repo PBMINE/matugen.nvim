@@ -41,6 +41,7 @@ post_hook = "pkill -SIGUSR1 nvim"
   priority = 1000,
   opts = {
     palette_path = "~/.cache/matugen/nvim-colors.json",
+    -- transparent = true,
     -- load_theme = false,
     -- custom_templates = "~/.config/nvim/matugen-templates",
   },
@@ -53,6 +54,11 @@ needed
 
 Set `load_theme = false` if you'd rather manage the colorscheme yourself and
 don't want the plugin to apply it automatically
+
+Set `transparent = true` to omit backgrounds on the editor (`Normal`, tabline,
+`ZenBg`) and sidebars (`NeoTree`, `NvimTree`, `Aerial`, `MiniMap`) so your
+terminal background/blur shines through while keeping floating menus and popups
+opaque for contrast
 
 ### 4. Terminal opacity (optional)
 

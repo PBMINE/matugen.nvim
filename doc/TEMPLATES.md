@@ -33,12 +33,16 @@ subdirectory is ignored.
 
 To load the new template (or apply changes to existing ones), run the `:MatugenReload` command or restart Neovim. The plugin caches templates in-memory during background/signal updates for maximum performance, but `:MatugenReload` will clear the cache and re-read the templates from disk.
 
-A template file must return a function that accepts two arguments: `c` (the color palette) and `hl` (the highlight function).
+A template file must return a function that accepts two arguments: `c` (the color palette) and `hl` (the highlight function), plus an optional third argument `opts` (`{ transparent = boolean }`).
 
 ```lua
-return function(c, hl)
+return function(c, hl, opts)
+  local bg = c.surface_container
+  if opts and opts.transparent then
+    bg = nil
+  end
   -- hl(group_name, { options })
-  hl("MyHighlightGroup", { fg = c.primary, bg = c.surface_container, bold = true })
+  hl("MyHighlightGroup", { fg = c.primary, bg = bg, bold = true })
 end
 ```
 
