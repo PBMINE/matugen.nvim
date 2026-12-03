@@ -384,6 +384,7 @@ return function(M)
 		end
 
 		local now = os.time()
+		M._palette = c
 		M._last_reload = now
 		M._template_count = #templates
 		M._status = "Loaded successfully"

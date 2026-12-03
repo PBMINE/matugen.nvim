@@ -11,6 +11,13 @@ M.set_templates_dir = render.set_templates_dir
 -- which templates dir is active.
 M.builtin_templates_dir = require("matugen.templates_dir").builtin
 
+--- The active semantic palette. Before the first load this returns the
+--- built-in fallback palette, so integrations can read colors safely.
+--- @return table<string, string>
+function M.get_palette()
+	return vim.deepcopy(M._palette or require("matugen.fallback_palette"))
+end
+
 --- @param on_done? fun()
 --- @param force_sync? boolean
 function M.load(on_done, force_sync)
