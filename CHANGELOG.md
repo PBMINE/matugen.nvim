@@ -27,9 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **`transparent` option** to omit editor, sidebar, statusline, and lualine
-  backgrounds so the terminal background or blur shows through while floating
-  menus and popups stay opaque. Templates receive it as `opts.transparent`.
+- **`transparent` option** to omit editor, sidebar, statusline,
+  tabline/bufferline, and lualine backgrounds so the terminal background or
+  blur shows through while floating menus and popups stay opaque. Templates
+  receive it as `opts.transparent`.
 - **lualine.nvim theme integration** via `lua/lualine/themes/matugen.lua`, so
   lualine's own `ColorScheme` refresh keeps the matugen palette and the
   transparent section backgrounds instead of regenerating opaque ones.
@@ -88,6 +89,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Bufferline tabs mixed transparent and opaque backgrounds with
+  `transparent = true`.** Only the fill and inactive sections dropped their
+  background, so a selected or visible buffer kept an opaque
+  `surface_high`/`surface_container` block around its name while the number
+  and icon next to it stayed transparent. Every bufferline and built-in
+  tabline background is now cleared in transparent mode; bold text and the
+  foreground still mark the current buffer.
 - **lualine stayed opaque with `transparent = true`.** Neovim combines a
   statusline segment with the `StatusLine`/`StatusLineNC` base highlight, so
   lualine sections whose `bg` was cleared were still painted with the opaque

@@ -55,10 +55,10 @@ needed
 Set `load_theme = false` if you'd rather manage the colorscheme yourself and
 don't want the plugin to apply it automatically
 
-Set `transparent = true` to omit backgrounds on the editor (`Normal`, tabline,
-statusline, `ZenBg`), sidebars (`NeoTree`, `NvimTree`, `Aerial`, `MiniMap`), and
-lualine so your terminal background/blur shines through while keeping floating
-menus and popups opaque for contrast
+Set `transparent = true` to omit backgrounds on the editor (`Normal`,
+tabline/bufferline, statusline, `ZenBg`), sidebars (`NeoTree`, `NvimTree`,
+`Aerial`, `MiniMap`), and lualine so your terminal background/blur shines
+through while keeping floating menus and popups opaque for contrast
 
 ### 4. Terminal opacity (optional)
 
