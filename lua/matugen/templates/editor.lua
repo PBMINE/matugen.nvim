@@ -1,9 +1,11 @@
 return function(c, hl, opts)
 	local surface_bg = c.surface
 	local surface_low_bg = c.surface_low
+	local surface_container_bg = c.surface_container
 	if opts and opts.transparent then
 		surface_bg = nil
 		surface_low_bg = nil
+		surface_container_bg = nil
 	end
 
 	hl("Normal", { fg = c.on_surface, bg = surface_bg })
@@ -40,8 +42,8 @@ return function(c, hl, opts)
 
 	hl("MatchParen", { fg = c.primary, underline = true, bold = true })
 
-	hl("StatusLine", { fg = c.on_surface_variant, bg = c.surface_container })
-	hl("StatusLineNC", { fg = c.on_surface_variant, bg = c.surface_low })
+	hl("StatusLine", { fg = c.on_surface_variant, bg = surface_container_bg })
+	hl("StatusLineNC", { fg = c.on_surface_variant, bg = surface_low_bg })
 	hl("WinBar", { fg = c.outline, bg = nil })
 	hl("WinBarNC", { fg = c.on_surface_variant, bg = nil })
 	hl("WinSeparator", { fg = c.outline_variant, bg = nil })
