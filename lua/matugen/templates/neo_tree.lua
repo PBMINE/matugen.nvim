@@ -1,12 +1,12 @@
 return function(c, hl, opts)
-	local bg = c.surface_low
+	local surface_low_bg = c.surface_low
 	if opts and opts.transparent then
-		bg = nil
+		surface_low_bg = nil
 	end
 
-	hl("NeoTreeNormal", { fg = c.on_surface, bg = bg })
-	hl("NeoTreeNormalNC", { fg = c.on_surface_variant, bg = bg })
-	hl("NeoTreeSignColumn", { bg = bg })
+	hl("NeoTreeNormal", { fg = c.on_surface, bg = surface_low_bg })
+	hl("NeoTreeNormalNC", { fg = c.on_surface_variant, bg = surface_low_bg })
+	hl("NeoTreeSignColumn", { bg = surface_low_bg })
 	hl("NeoTreeFloatNormal", { fg = c.on_surface, bg = c.surface_container })
 	hl("NeoTreeFloatBorder", { fg = c.primary, bg = c.surface_container })
 	hl("NeoTreeDirectoryName", { fg = c.on_surface })
@@ -29,7 +29,7 @@ return function(c, hl, opts)
 
 	-- Tabs at the top of the tree panel
 	hl("NeoTreeTabActive", { fg = c.primary, bg = c.surface_high, bold = true })
-	hl("NeoTreeTabInactive", { fg = c.outline, bg = bg })
-	hl("NeoTreeTabSeparatorActive", { fg = c.outline_variant, bg = bg })
-	hl("NeoTreeTabSeparatorInactive", { fg = c.outline_variant, bg = bg })
+	hl("NeoTreeTabInactive", { fg = c.outline, bg = surface_low_bg })
+	hl("NeoTreeTabSeparatorActive", { fg = c.outline_variant, bg = surface_low_bg })
+	hl("NeoTreeTabSeparatorInactive", { fg = c.outline_variant, bg = surface_low_bg })
 end

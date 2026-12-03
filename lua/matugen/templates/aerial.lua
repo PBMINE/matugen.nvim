@@ -1,11 +1,11 @@
 return function(c, hl, opts)
-	local bg = c.surface_low
+	local surface_low_bg = c.surface_low
 	if opts and opts.transparent then
-		bg = nil
+		surface_low_bg = nil
 	end
 
-	hl("AerialNormal", { fg = c.on_surface, bg = bg })
-	hl("AerialNormalNC", { fg = c.on_surface_variant, bg = bg })
+	hl("AerialNormal", { fg = c.on_surface, bg = surface_low_bg })
+	hl("AerialNormalNC", { fg = c.on_surface_variant, bg = surface_low_bg })
 	hl("AerialLine", { fg = c.on_primary_container, bg = c.primary_container, bold = true })
 	hl("AerialGuide", { fg = c.outline_variant })
 

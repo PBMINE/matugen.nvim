@@ -1,11 +1,11 @@
 return function(c, hl, opts)
-	local bg = c.surface_low
+	local surface_low_bg = c.surface_low
 	if opts and opts.transparent then
-		bg = nil
+		surface_low_bg = nil
 	end
 
-	hl("NvimTreeNormal", { fg = c.on_surface, bg = bg })
-	hl("NvimTreeNormalNC", { fg = c.on_surface_variant, bg = bg })
+	hl("NvimTreeNormal", { fg = c.on_surface, bg = surface_low_bg })
+	hl("NvimTreeNormalNC", { fg = c.on_surface_variant, bg = surface_low_bg })
 	hl("NvimTreeRootFolder", { fg = c.primary, bold = true })
 	hl("NvimTreeFolderName", { fg = c.on_surface })
 	hl("NvimTreeFolderIcon", { fg = c.primary })
