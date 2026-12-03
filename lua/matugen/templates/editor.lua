@@ -2,10 +2,12 @@ return function(c, hl, opts)
 	local surface_bg = c.surface
 	local surface_low_bg = c.surface_low
 	local surface_container_bg = c.surface_container
+	local surface_high_bg = c.surface_high
 	if opts and opts.transparent then
 		surface_bg = nil
 		surface_low_bg = nil
 		surface_container_bg = nil
+		surface_high_bg = nil
 	end
 
 	hl("Normal", { fg = c.on_surface, bg = surface_bg })
@@ -49,7 +51,7 @@ return function(c, hl, opts)
 	hl("WinSeparator", { fg = c.outline_variant, bg = nil })
 
 	hl("TabLine", { fg = c.outline, bg = surface_low_bg })
-	hl("TabLineSel", { fg = c.primary, bg = c.surface_high, bold = true })
+	hl("TabLineSel", { fg = c.primary, bg = surface_high_bg, bold = true })
 	hl("TabLineFill", { bg = surface_low_bg })
 
 	hl("Pmenu", { fg = c.on_surface, bg = c.surface_container })
