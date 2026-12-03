@@ -39,7 +39,7 @@ Example configuration with lazy.nvim:
   priority = 1000,
   opts = {
     palette_path = "~/.cache/matugen/nvim-colors.json",
-    -- transparent = true, -- uncomment to make editor and sidebar backgrounds transparent
+    -- transparent = true, -- uncomment to make editor, sidebar, and lualine backgrounds transparent
     -- load_theme = false, -- uncomment to stop the plugin from auto-applying itself as your colorscheme
     -- custom_templates = "~/.config/nvim/matugen-templates", -- optional: custom templates overlay
   },
@@ -82,9 +82,9 @@ Settings:
   `load_theme`         (boolean) Whether to load the theme on startup.
                                  Default: `true`.
 
-  `transparent`        (boolean) Omit backgrounds on the editor and sidebars
-                                 so terminal transparency shines through while
-                                 keeping floating popups opaque.
+  `transparent`        (boolean) Omit backgrounds on the editor, sidebars,
+                                 and lualine so terminal transparency shines
+                                 through while keeping floating popups opaque.
                                  Default: `false`.
 
   `custom_templates`   (string)  Directory of custom templates loaded
@@ -136,9 +136,10 @@ programmatic use in your config or autocmds.
 					Default: `""`.
 				- `load_theme`		(boolean) Whether to load
 					the theme on startup. Default: true.
-				- `transparent`		(boolean) Make editor and
-					sidebar backgrounds transparent while
-					keeping floating popups opaque.
+				- `transparent`		(boolean) Make editor,
+					sidebar, and lualine backgrounds
+					transparent while keeping floating
+					popups opaque.
 					Default: false.
 				- `custom_templates`	(string, optional) Directory
 					of custom templates loaded
@@ -229,13 +230,20 @@ programmatic use in your config or autocmds.
 	`custom_templates` elsewhere or reporting which directories are
 	active.
 
+`get_palette()`						*matugen-api-get_palette*
+	Returns a copy of the active semantic palette. Before the first
+	load it returns the built-in fallback palette, so integrations can
+	read colors safely during startup. The bundled lualine theme uses
+	this to keep lualine in sync with the current palette.
+
 Templates are loaded from the built-in directory plus the custom one
 layered over it (see `custom_templates` above). The built-in directory
 is pinned to the plugin's own install location to prevent rogue plugins
 from injecting files via runtimepath; a custom directory is user-chosen
 and therefore trusted. Each file must return a function accepting
-`(c, hl)` where `c` is the color palette table and `hl` is a wrapper
-around `vim.api.nvim_set_hl`.
+`(c, hl, opts)` where `c` is the color palette table, `hl` is a wrapper
+around `vim.api.nvim_set_hl`, and `opts` is an optional table with
+`transparent` set when transparent backgrounds are enabled.
 
 `_status`						*matugen-api-_status*
 	Internal string field reflecting the last load status (e.g.,

@@ -27,6 +27,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`transparent` option** to omit editor, sidebar, and lualine backgrounds so
+  the terminal background or blur shows through while floating menus and popups
+  stay opaque. Templates receive it as `opts.transparent`.
+- **lualine.nvim theme integration** via `lua/lualine/themes/matugen.lua`, so
+  lualine's own `ColorScheme` refresh keeps the matugen palette and the
+  transparent section backgrounds instead of regenerating opaque ones.
 - **`custom_templates` option** to layer your own templates over the
   plugin's built-in `lua/matugen/templates/` (suggested by
   [@mixilin](https://github.com/mixilin) in
