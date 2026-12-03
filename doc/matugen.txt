@@ -39,7 +39,7 @@ Example configuration with lazy.nvim:
   priority = 1000,
   opts = {
     palette_path = "~/.cache/matugen/nvim-colors.json",
-    -- transparent = true, -- uncomment to make editor, sidebar, and lualine backgrounds transparent
+    -- transparent = true, -- uncomment to make editor, statusline, sidebar, and lualine backgrounds transparent
     -- load_theme = false, -- uncomment to stop the plugin from auto-applying itself as your colorscheme
     -- custom_templates = "~/.config/nvim/matugen-templates", -- optional: custom templates overlay
   },
@@ -83,8 +83,9 @@ Settings:
                                  Default: `true`.
 
   `transparent`        (boolean) Omit backgrounds on the editor, sidebars,
-                                 and lualine so terminal transparency shines
-                                 through while keeping floating popups opaque.
+                                 statusline, and lualine so terminal
+                                 transparency shines through while keeping
+                                 floating popups opaque.
                                  Default: `false`.
 
   `custom_templates`   (string)  Directory of custom templates loaded
@@ -137,9 +138,9 @@ programmatic use in your config or autocmds.
 				- `load_theme`		(boolean) Whether to load
 					the theme on startup. Default: true.
 				- `transparent`		(boolean) Make editor,
-					sidebar, and lualine backgrounds
-					transparent while keeping floating
-					popups opaque.
+					sidebar, statusline, and lualine
+					backgrounds transparent while
+					keeping floating popups opaque.
 					Default: false.
 				- `custom_templates`	(string, optional) Directory
 					of custom templates loaded
